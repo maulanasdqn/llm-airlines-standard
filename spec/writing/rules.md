@@ -7,6 +7,7 @@ The 9 sections follow the 9 sections of ASD-STE100.
 The rule numbers are the numbers of this project.
 They do not match the rule numbers in ASD-STE100.
 Each rule paraphrases the intent of the standard, and every example is our own.
+Rules W5.7 and W5.8 come from RFC 2119 and RFC 8174, not from ASD-STE100.
 For the exact text, get the standard from asd-ste100.org.
 
 Each rule has these fields:
@@ -235,6 +236,22 @@ Each rule has these fields:
 - Why: A note inside a step looks like an instruction.
 - Do: a step, then a line that starts with "NOTE:"
 - Do not: a step with a note in parentheses in the middle
+
+### W5.7 Write a requirement level with an RFC 2119 keyword in capitals
+
+- Severity: warning
+- Checks: `ste`, `vale:STE.Keywords`
+- Why: RFC 2119 and RFC 8174 give one meaning to each keyword in capitals. `MUST` and `MUST NOT` allow no exception. `SHOULD` and `SHOULD NOT` allow an exception for a valid reason. `MAY` gives a permission. Use only these 5 keywords. For a step that the reader always does, use the imperative.
+- Do: "The config file MUST be valid JSON.", "You MAY skip the linters for a change to the docs."
+- Do not: "The config file SHALL be valid JSON.", "The agent should probably run the tests."
+
+### W5.8 State the RFC 2119 meaning once in each file that uses the keywords
+
+- Severity: warning
+- Checks: `ste`
+- Why: A reader who does not know RFC 2119 reads a keyword in capitals as emphasis. One statement near the top of the file gives each keyword its meaning.
+- Do: "The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY in this file have the meanings in RFC 2119 and RFC 8174."
+- Do not: a file that uses `MUST` and does not name RFC 2119
 
 ## W6 Descriptive writing
 

@@ -6,7 +6,8 @@ use common::{list_rules, read_findings, run_ste, write_files};
 
 const FIXTURE_CONFIG: &str = "tests/fixtures/ste.json";
 const CODE_RULES: [&str; 10] = ["C1.3", "C1.6", "C1.7", "C2.1", "C3.1", "C5.1", "C5.8", "C6.1", "C6.2", "C7.3"];
-const BAD_PROSE: [&str; 10] = ["W1.4", "W3.1", "W3.2", "W3.3", "W4.3", "W6.1", "W6.3", "W7.1", "W7.2", "W8.2"];
+const BAD_PROSE: [&str; 12] =
+    ["W1.4", "W3.1", "W3.2", "W3.3", "W4.3", "W5.7", "W5.8", "W6.1", "W6.3", "W7.1", "W7.2", "W8.2"];
 
 fn run_check(kind: &str, target: &str, stdin: &str) -> (i32, Vec<serde_json::Value>) {
     let output = run_ste(&["check", kind, target, "--format", "json", "--config", FIXTURE_CONFIG], stdin);
@@ -153,6 +154,25 @@ fn test_tests_go_in_test_files() {
         assert_eq!(paths.len(), 1, "{source}: {paths:?}");
         assert!(paths[0].ends_with(&format!("/{source}")), "{source}: {paths:?}");
     }
+}
+
+#[test]
+fn test_keywords_in_capitals_are_not_hedges() {
+    let text = "The key words in this file have the meanings in RFC 2119.\n\nYou MAY skip it, but it could fail.\n";
+    assert!(run_project("prose", &[("notes.md", text)]).is_empty());
+}
+
+#[test]
+fn test_keywords_need_the_rfc_statement() {
+    let findings = run_project("prose", &[("notes.md", "Run the tests.\n\nThe agent MUST run the tests.\n")]);
+    assert_eq!(list_rules(&findings), build_set(&["W5.8"]));
+    assert_eq!(findings[0]["line"], 3);
+}
+
+#[test]
+fn test_keyword_synonyms() {
+    let text = "The key words in this file have the meanings in RFC 2119.\n\nThe agent SHALL run the tests.\n";
+    assert_eq!(list_rules(&run_project("prose", &[("notes.md", text)])), build_set(&["W5.7"]));
 }
 
 #[test]

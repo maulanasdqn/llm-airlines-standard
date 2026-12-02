@@ -4,7 +4,7 @@ use regex::Regex;
 use serde_json::{json, Value};
 
 use crate::error::{Error, Result};
-use crate::spec::dictionary::Dictionary;
+use crate::spec::dictionary::{AvoidPhrase, Dictionary};
 use crate::spec::rules::Limits;
 
 static PLACEHOLDER: LazyLock<Regex> =
@@ -49,18 +49,31 @@ fn build_exceptions(words: &[String], forms: &[&str]) -> Vec<String> {
     forms.iter().flat_map(|form| words.iter().map(move |word| format!("{form} {word}"))).collect()
 }
 
-fn build_vale_lists(dictionary: &Dictionary) -> Value {
-    let prose = &dictionary.prose;
-    let swap: Vec<String> = prose
-        .avoid
+fn build_swap(entries: &[AvoidPhrase]) -> String {
+    let lines: Vec<String> = entries
         .iter()
         .map(|entry| format!("  {}: {}", escape_yaml(&regex::escape(&entry.text)), escape_yaml(&entry.replacement)))
         .collect();
+    lines.join("\n")
+}
+
+fn build_case_pattern(word: &str) -> String {
+    let mut characters = word.chars();
+    let Some(first) = characters.next() else {
+        return String::new();
+    };
+    format!("[{}{}]{}", first.to_ascii_uppercase(), first.to_ascii_lowercase(), characters.as_str())
+}
+
+fn build_vale_lists(dictionary: &Dictionary) -> Value {
+    let prose = &dictionary.prose;
+    let hedges: Vec<String> = prose.hedges.iter().map(|word| build_case_pattern(word)).collect();
     let participles = prose.participles.join("|");
     let progressive_forms = &BE_FORMS[..PROGRESSIVE_FORMS];
     json!({
-        "swap": swap.join("\n"),
-        "hedges": prose.hedges.join("|"),
+        "swap": build_swap(&prose.avoid),
+        "keyword_swap": build_swap(&prose.keyword_synonyms),
+        "hedges": hedges.join("|"),
         "passive": format!(r"(?:{})\s+(?:\w+ly\s+)?(?:\w+ed|{participles})", BE_FORMS.join("|")),
         "perfect": format!(r"(?:has|have|had)\s+(?:\w+ly\s+)?(?:\w+ed|{participles})"),
         "progressive": format!(r"(?:{})\s+\w+ing", progressive_forms.join("|")),

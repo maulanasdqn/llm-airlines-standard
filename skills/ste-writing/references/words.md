@@ -71,6 +71,31 @@ This list is our own. It is not the ASD-STE100 dictionary.
 
 Use 1 or fewer of these words in each sentence (W4.3):
 
-- "may", "might", "could", "possibly", "probably", "perhaps", "likely", "unlikely"
-- "seem", "seems", "seemed", "appear", "appears", "apparently", "somewhat", "fairly"
-- "rather", "quite", "relatively", "potentially", "arguably", "presumably", "generally", "typically"
+- "may", "might", "could", "should", "possibly", "probably", "perhaps", "likely"
+- "unlikely", "seem", "seems", "seemed", "appear", "appears", "apparently", "somewhat"
+- "fairly", "rather", "quite", "relatively", "potentially", "arguably", "presumably", "generally"
+- "typically"
+
+A keyword in capitals, such as `MAY`, is not a hedge.
+
+## Requirement keywords
+
+RFC 2119 and RFC 8174 give one meaning to each keyword. Write each keyword in capitals (W5.7).
+Name RFC 2119 once in each file that uses the keywords (W5.8).
+
+| Keyword | Meaning |
+|---|---|
+| `MUST` | A requirement. The reader has no exception. |
+| `MUST NOT` | A prohibition. The reader has no exception. |
+| `SHOULD` | A recommendation. The reader can make an exception for a valid reason, and must know the effect of the exception. |
+| `SHOULD NOT` | A recommendation against an action. The reader can do the action for a valid reason, and must know the effect of the action. |
+| `MAY` | A permission. The reader can do the action or not do it. |
+
+Do not use these synonyms of the keywords:
+
+| Do not use | Use | Rule |
+|---|---|---|
+| "SHALL" | MUST, or MUST NOT | W5.7 |
+| "REQUIRED" | MUST | W5.7 |
+| "RECOMMENDED" | SHOULD, or SHOULD NOT | W5.7 |
+| "OPTIONAL" | MAY | W5.7 |

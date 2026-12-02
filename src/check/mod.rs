@@ -6,6 +6,7 @@ pub mod files;
 pub mod finding;
 pub mod inline;
 pub mod inline_tests;
+pub mod keywords;
 pub mod lexer;
 pub mod markdown;
 pub mod name_rules;

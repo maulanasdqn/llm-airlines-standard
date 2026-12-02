@@ -4,10 +4,11 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::finding::Finding;
+use super::keywords;
 use super::markdown::{Block, BlockKind};
 use super::sentences::{is_instruction, Sentence};
 use super::verb_forms::{find_passive, find_perfect, find_progressive, VerbWords};
-use crate::spec::dictionary::ProseWords;
+use crate::spec::dictionary::{AvoidPhrase, ProseWords};
 use crate::spec::Standard;
 
 static JOINERS: LazyLock<Regex> =
@@ -16,7 +17,7 @@ static MARKER: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^(WARNING|CAUTION|NOTE|Warning|Caution|Note|IMPORTANT|Important|DANGER|Danger|TIP|Tip)\s*:")
         .expect("the pattern is a valid regex")
 });
-static LETTERS: LazyLock<Regex> = LazyLock::new(|| Regex::new("[a-z]+").expect("the pattern is a valid regex"));
+static LETTERS: LazyLock<Regex> = LazyLock::new(|| Regex::new("[A-Za-z]+").expect("the pattern is a valid regex"));
 type FormCheck = fn(&str, &VerbWords) -> Option<String>;
 const STANDARD_MARKERS: [&str; 3] = ["WARNING", "CAUTION", "NOTE"];
 const COMMAND_MARKERS: [&str; 2] = ["WARNING", "CAUTION"];
@@ -27,21 +28,26 @@ pub struct ProseContext<'a> {
     pub verbs: VerbWords,
     pub hedges: BTreeSet<String>,
     pub imperatives: BTreeSet<String>,
+    pub keywords: BTreeSet<String>,
     pub avoided: Vec<(Regex, String)>,
+}
+
+fn build_avoided(entries: &[AvoidPhrase], flags: &str) -> Vec<(Regex, String)> {
+    entries
+        .iter()
+        .filter_map(|entry| {
+            let pattern = format!(r"{flags}(?:^|[^\w-]){}(?:$|[^\w-])", regex::escape(&entry.text));
+            let message = format!("Do not use \"{}\". Instead, write: {}.", entry.text, entry.replacement);
+            Regex::new(&pattern).ok().map(|regex| (regex, format!("{}\u{0}{message}", entry.rule)))
+        })
+        .collect()
 }
 
 impl<'a> ProseContext<'a> {
     pub fn new(standard: &'a Standard) -> Self {
         let prose = &standard.dictionary.prose;
-        let avoided = prose
-            .avoid
-            .iter()
-            .filter_map(|entry| {
-                let pattern = format!(r"(?i)(?:^|[^\w-]){}(?:$|[^\w-])", regex::escape(&entry.text));
-                let message = format!("Do not use \"{}\". Instead, write: {}.", entry.text, entry.replacement);
-                Regex::new(&pattern).ok().map(|regex| (regex, format!("{}\u{0}{message}", entry.rule)))
-            })
-            .collect();
+        let mut avoided = build_avoided(&prose.avoid, "(?i)");
+        avoided.extend(build_avoided(&prose.keyword_synonyms, ""));
         let collect = |words: &[String]| words.iter().cloned().collect::<BTreeSet<String>>();
         Self {
             standard,
@@ -49,6 +55,7 @@ impl<'a> ProseContext<'a> {
             verbs: VerbWords::from_prose(prose),
             hedges: collect(&prose.hedges),
             imperatives: collect(&prose.imperatives),
+            keywords: keywords::list_words(prose),
             avoided,
         }
     }
@@ -81,9 +88,13 @@ fn find_verb_forms(sentence: &Sentence, context: &ProseContext) -> Vec<Finding> 
 }
 
 fn find_hedges(sentence: &Sentence, context: &ProseContext) -> Vec<Finding> {
-    let lowered = sentence.text.to_lowercase();
-    let hedges: Vec<&str> =
-        LETTERS.find_iter(&lowered).map(|found| found.as_str()).filter(|word| context.hedges.contains(*word)).collect();
+    let hedges: Vec<String> = LETTERS
+        .find_iter(&sentence.text)
+        .map(|found| found.as_str())
+        .filter(|word| !context.keywords.contains(*word))
+        .map(str::to_lowercase)
+        .filter(|word| context.hedges.contains(word))
+        .collect();
     let limit = context.standard.get_limit("prose", "hedges_per_sentence");
     if hedges.len() <= limit {
         return Vec::new();

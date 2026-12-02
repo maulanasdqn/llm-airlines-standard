@@ -18,6 +18,7 @@ Each word in it has one meaning in the whole repository.
 | `block` | A paragraph, a list item, or an alert in a Markdown file. |
 | `marker` | WARNING, CAUTION, or NOTE at the start of a notice. |
 | `hedge` | A word that states doubt, such as "may" or "probably". |
+| `keyword` | One of the RFC 2119 words `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, or `MAY`, in capitals. |
 | `recipe` | The list of fragments that the build joins into one AGENTS.md template. |
 | `mirror` | A folder that the build copies into the assets of a skill. |
 | `drift` | A difference between a generated file on disk and the build output. |

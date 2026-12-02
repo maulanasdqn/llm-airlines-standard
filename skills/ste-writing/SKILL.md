@@ -43,6 +43,8 @@ Do not change quoted text. Quote a log, a user, or a document exactly (W9.4).
 | W4.3 Hedges | 1 hedge or fewer in each sentence | "It may possibly be..." |
 | W5.1 Instructions | 20 words or fewer, in the imperative | A 35-word instruction |
 | W5.4 Condition first | "If the build fails, read the log." | "Read the log if the build fails." |
+| W5.7 Requirement keywords | "The config file MUST be valid JSON." | "The config file SHALL be valid JSON." |
+| W5.8 Keyword statement | A file that uses `MUST` names RFC 2119 once | A file that uses `MUST` as emphasis |
 | W6.1 Descriptions | 25 words or fewer, with the main fact first | A 40-word sentence |
 | W6.3 Paragraphs | One topic, 6 sentences or fewer | Three topics in one paragraph |
 | W7.1 Risk markers | "WARNING: Back up the database. The migration deletes the old table." | "Important: this might be risky." |
@@ -63,6 +65,22 @@ The worked examples are in `references/examples.md`.
 
 If the text already obeys the rules, say so. Do not change it (W9.5).
 
+## Requirement keywords
+
+RFC 2119 and RFC 8174 give a requirement level to 5 keywords in capitals.
+Use them when the reader must know how strict a statement is.
+
+| Keyword | Use it for |
+|---|---|
+| `MUST`, `MUST NOT` | A requirement with no exception |
+| `SHOULD`, `SHOULD NOT` | A recommendation with valid exceptions. Name the exception when you can. |
+| `MAY` | A permission |
+
+- For a step that the reader always does, use the imperative: "Run the tests." Do not write "You MUST run the tests."
+- Do not use "SHALL", "REQUIRED", "RECOMMENDED", or "OPTIONAL". Use one keyword for each level (W5.7).
+- Do not use a keyword in capitals for emphasis. A lower-case "should" or "may" is a hedge (W4.3).
+- In each file that uses the keywords, add one statement near the top (W5.8): "The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY in this file have the meanings in RFC 2119 and RFC 8174."
+
 ## Formats for common texts
 
 - **Commit message.** Write the subject in the imperative, in 50 characters or fewer, with no period. Put a blank line next. Then say why in the body.
@@ -79,6 +97,7 @@ Before you send the text, read it once and answer these questions:
 - Does one action have two different verbs?
 - Can a passive sentence name its actor?
 - Does a sentence have two or more hedges?
+- Does a requirement use a lower-case "should" or "may", or a synonym such as "SHALL"?
 - Can a reader with no context know what to do next?
 
 ## Tool

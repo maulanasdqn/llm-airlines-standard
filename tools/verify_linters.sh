@@ -50,7 +50,7 @@ verify_vale() {
   bad="$("$vale_command" --config "$config" --output line "$fixtures/prose/bad.md" || true)"
   good="$("$vale_command" --config "$config" --output line "$fixtures/prose/good.md" || true)"
   expect_rules vale "$bad" STE.SentenceLength STE.ParagraphLength STE.WordsToAvoid STE.PresentPerfect \
-    STE.Passive STE.Progressive STE.Hedges STE.Joiners STE.Markers
+    STE.Passive STE.Progressive STE.Hedges STE.Joiners STE.Markers STE.Keywords
   expect_clean vale "$good"
   report_result vale "$before"
 }

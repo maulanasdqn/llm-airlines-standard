@@ -10,7 +10,7 @@ Section N of the writing rules maps to section N of the code rules.
 | 2 | Noun clusters | Compound names (STE: Noun clusters) | 3 | 3 |
 | 3 | Verbs | Functions (STE: Verbs) | 4 | 4 |
 | 4 | Sentences | Statements and expressions (STE: Sentences) | 5 | 5 |
-| 5 | Procedures | Functions, files, and control flow (STE: Procedures) | 6 | 8 |
+| 5 | Procedures | Functions, files, and control flow (STE: Procedures) | 8 | 8 |
 | 6 | Descriptive writing | Self-explaining code (STE: Descriptive writing) | 4 | 6 |
 | 7 | Safety instructions | Risk, errors, and logs (STE: Safety instructions) | 4 | 4 |
 | 8 | Punctuation and word counts | Formatting and counts (STE: Punctuation and word counts) | 3 | 4 |
@@ -48,6 +48,8 @@ The value "review" means that a person or an agent checks the rule.
 | W5.4 | Put a condition before the instruction | warning | `review` |
 | W5.5 | Write the steps in the sequence the reader does them, and number them | warning | `review` |
 | W5.6 | Keep notes out of the steps | warning | `review` |
+| W5.7 | Write a requirement level with an RFC 2119 keyword in capitals | warning | `ste`, `vale:STE.Keywords` |
+| W5.8 | State the RFC 2119 meaning once in each file that uses the keywords | warning | `ste` |
 | W6.1 | Write a descriptive sentence in 25 words or fewer | error | `ste`, `vale:STE.SentenceLength` |
 | W6.2 | Put the most important information first | warning | `review` |
 | W6.3 | Write one topic per paragraph, in 6 sentences or fewer | warning | `ste`, `vale:STE.ParagraphLength` |

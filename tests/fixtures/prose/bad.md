@@ -6,6 +6,8 @@ The report was written by the team. It may possibly be that the client could be 
 
 Important: this migration might be risky.
 
+The agent MUST run the tests. The worker SHALL retry the upload.
+
 > [!WARNING]
 > This command deletes the bucket.
 

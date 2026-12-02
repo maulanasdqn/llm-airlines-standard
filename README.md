@@ -16,7 +16,7 @@ This project applies the same discipline to LLM agents.
 
 The project has three parts:
 
-1. **STE for prose (W rules).** These rules apply to docs, commits, PRs, error messages, logs, and prompts that agents write.
+1. **STE for prose (W rules).** These rules apply to docs, commits, PRs, error messages, logs, and prompts that agents write. They include the requirement keywords of RFC 2119, such as `MUST` and `MAY`.
 2. **STE-C for code (C rules).** This port of STE applies to names, functions, files, errors, and logs.
 3. **Tools.** One Rust binary, `ste`, checks prose and code, installs the skills, and sets up a repository. It has no runtime dependency. The project also has Agent Skills, AGENTS.md templates, and linter configs.
 
@@ -307,6 +307,11 @@ The rules paraphrase ASD-STE100. These sources describe the standard:
 - [ASD: Simplified Technical English, ASD-STE100 Issue 9](https://asd-europe.org/news-media/news-events/news/simplified-technical-english-asd-ste100-issue-9): the release of Issue 9 in January 2025.
 - [tcworld: ASD-STE100 Issue 9, a standard for technical documentation](https://www.tcworld.info/news/asd-ste100-issue-9-setting-a-standard-for-technical-documentation): the changes in Issue 9, with 53 writing rules in 9 sections.
 - [Term checker rules for ASD-STE100 Issue 9](https://simplified-english.co.uk/rules-ste9.html): the Issue 9 terms "technical noun" and "technical verb".
+
+These sources define the requirement keywords of rules W5.7 and W5.8:
+
+- [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): the keywords `MUST`, `SHOULD`, and `MAY`, and their meanings.
+- [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174): the keywords have these meanings only in capitals.
 
 These sources set the format and the install folders of the skills:
 

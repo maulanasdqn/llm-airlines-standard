@@ -38,6 +38,8 @@ pub struct ProseWords {
     pub stative: Vec<String>,
     pub ing_exceptions: Vec<String>,
     pub period_abbreviations: Vec<String>,
+    pub keywords: Vec<WordEntry>,
+    pub keyword_synonyms: Vec<AvoidPhrase>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

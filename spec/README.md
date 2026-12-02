@@ -37,6 +37,9 @@ The C rules port the same 9 sections to source code:
 The rule numbers are our own. They do not match the numbers in ASD-STE100.
 To get the exact text of the standard, go to https://www.asd-ste100.org/.
 
+Rules W5.7 and W5.8 do not come from ASD-STE100.
+They add the requirement keywords of RFC 2119 and RFC 8174, such as `MUST` and `MAY`, to section 5.
+
 ## Two decisions in STE-C
 
 - **No comments.** ASD-STE100 makes a manual clear with controlled words. STE-C makes code clear with controlled names. A comment is a second copy of the code that drifts, so STE-C forbids comments and docstrings.

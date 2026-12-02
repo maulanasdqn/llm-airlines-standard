@@ -282,12 +282,25 @@
       {"text": "make a decision", "use": "decide", "rule": "W3.4"},
       {"text": "take into account", "use": "include", "rule": "W3.4"}
     ],
-    "hedges": ["may", "might", "could", "possibly", "probably", "perhaps", "likely", "unlikely", "seem", "seems", "seemed", "appear", "appears", "apparently", "somewhat", "fairly", "rather", "quite", "relatively", "potentially", "arguably", "presumably", "generally", "typically"],
+    "hedges": ["may", "might", "could", "should", "possibly", "probably", "perhaps", "likely", "unlikely", "seem", "seems", "seemed", "appear", "appears", "apparently", "somewhat", "fairly", "rather", "quite", "relatively", "potentially", "arguably", "presumably", "generally", "typically"],
     "imperatives": ["add", "allow", "apply", "ask", "avoid", "back", "build", "call", "change", "check", "choose", "clear", "click", "close", "commit", "compare", "configure", "connect", "copy", "count", "create", "define", "delete", "describe", "disable", "do", "don't", "download", "edit", "enable", "ensure", "enter", "export", "find", "fix", "follow", "get", "give", "go", "import", "include", "install", "keep", "let", "link", "list", "load", "look", "make", "mark", "merge", "move", "name", "never", "obey", "open", "pick", "press", "pull", "push", "put", "read", "record", "register", "remove", "rename", "replace", "report", "reset", "restart", "return", "review", "rewrite", "run", "save", "say", "select", "send", "set", "show", "skip", "sort", "split", "start", "state", "stop", "submit", "tell", "test", "try", "type", "update", "upload", "use", "validate", "verify", "wait", "write"],
     "participles": ["been", "done", "made", "given", "taken", "written", "built", "sent", "shown", "known", "found", "kept", "left", "held", "brought", "thought", "told", "sold", "seen", "chosen", "driven", "broken", "spoken", "stolen", "frozen", "hidden", "forgotten", "gotten", "begun", "drawn", "grown", "thrown", "worn", "torn", "shaken", "undone", "rewritten", "overwritten", "lost", "paid", "laid", "said", "meant", "spent", "dealt", "felt", "fed", "led", "met", "bound", "struck", "stuck", "hung", "run", "set", "put", "read", "cut", "shut", "hit", "split", "spread"],
     "stative": ["approved", "enabled", "disabled", "installed", "connected", "disconnected", "closed", "locked", "unlocked", "finished", "done", "complete", "allowed", "located", "signed", "logged", "interested", "tired", "based", "aware", "able", "concerned", "named", "called"],
     "ing_exceptions": ["thing", "nothing", "something", "anything", "everything", "string", "spring", "ring", "king", "wing", "ceiling", "during", "morning", "evening", "pending", "outstanding", "interesting", "missing", "boring", "willing"],
-    "period_abbreviations": ["e.g.", "i.e.", "etc.", "vs.", "mr.", "ms.", "dr.", "no.", "approx."]
+    "period_abbreviations": ["e.g.", "i.e.", "etc.", "vs.", "mr.", "ms.", "dr.", "no.", "approx."],
+    "keywords": [
+      {"word": "MUST", "meaning": "A requirement. The reader has no exception."},
+      {"word": "MUST NOT", "meaning": "A prohibition. The reader has no exception."},
+      {"word": "SHOULD", "meaning": "A recommendation. The reader can make an exception for a valid reason, and must know the effect of the exception."},
+      {"word": "SHOULD NOT", "meaning": "A recommendation against an action. The reader can do the action for a valid reason, and must know the effect of the action."},
+      {"word": "MAY", "meaning": "A permission. The reader can do the action or not do it."}
+    ],
+    "keyword_synonyms": [
+      {"text": "SHALL", "use": "MUST, or MUST NOT", "rule": "W5.7"},
+      {"text": "REQUIRED", "use": "MUST", "rule": "W5.7"},
+      {"text": "RECOMMENDED", "use": "SHOULD, or SHOULD NOT", "rule": "W5.7"},
+      {"text": "OPTIONAL", "use": "MAY", "rule": "W5.7"}
+    ]
   },
   "profiles": {
     "typescript": {
