@@ -50,6 +50,7 @@ These rules apply to docs, commit messages, PR descriptions, error messages, log
 
 - Write one task per function, in 40 lines or fewer (C5.1).
 - Write one topic per file, in 200 lines of code or fewer. Blank lines do not count (C5.7).
+- Put tests in a separate test file. Do not put a test in the source file that it tests (C5.8).
 - Put guard clauses first (C5.2).
 - Keep the nesting depth to 3 or less and the complexity to 10 or less (C5.4).
 - Use 3 positional parameters or fewer. For more, use an options object (C5.5).

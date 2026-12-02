@@ -50,6 +50,8 @@ pub struct Profile {
     pub handler_prefix_extensions: Vec<String>,
     pub allowed_abbreviations: Vec<String>,
     pub noun_kinds: Vec<String>,
+    pub test_files: Vec<String>,
+    pub test_markers: Vec<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

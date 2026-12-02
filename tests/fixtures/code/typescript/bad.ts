@@ -80,3 +80,5 @@ export function sendReport(): number {
   lines.push("40");
   return lines.length;
 }
+
+describe("total", () => {});

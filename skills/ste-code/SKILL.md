@@ -59,6 +59,7 @@ Do not use these abbreviations: msg, cnt, idx, usr, cfg, cb, req, resp, prev, cu
 - Do not use magic numbers, implicit coercion, or positional booleans (C4.3).
 - Write the steps in execution order. Declare each value near its first use (C5.3).
 - Split a file by topic when it grows past the limit. Do not split it at random lines (C5.7).
+- Put tests in a separate test file, not in the source file that they test. The language profile names the test files (C5.8).
 
 ## No comments
 

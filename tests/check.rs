@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use common::{list_rules, read_findings, run_ste, write_files};
 
 const FIXTURE_CONFIG: &str = "tests/fixtures/ste.json";
-const CODE_RULES: [&str; 9] = ["C1.3", "C1.6", "C1.7", "C2.1", "C3.1", "C5.1", "C6.1", "C6.2", "C7.3"];
+const CODE_RULES: [&str; 10] = ["C1.3", "C1.6", "C1.7", "C2.1", "C3.1", "C5.1", "C5.8", "C6.1", "C6.2", "C7.3"];
 const BAD_PROSE: [&str; 10] = ["W1.4", "W3.1", "W3.2", "W3.3", "W4.3", "W6.1", "W6.3", "W7.1", "W7.2", "W8.2"];
 
 fn run_check(kind: &str, target: &str, stdin: &str) -> (i32, Vec<serde_json::Value>) {
@@ -133,6 +133,26 @@ fn test_script_division_keeps_comment_markers() {
 fn test_python_format_strings_are_messages() {
     let source = "def load_order(order_id: str) -> None:\n    raise ValueError(f\"bad\")\n";
     assert_eq!(list_rules(&run_project("code", &[("order.py", source)])), build_set(&["C7.3"]));
+}
+
+#[test]
+fn test_tests_go_in_test_files() {
+    let cases = [
+        ("src/total.rs", "tests/total.rs", "#[cfg(test)]\nmod tests {\n    #[test]\n    fn test_total() {}\n}\n"),
+        ("total.py", "test_total.py", "def test_total() -> None:\n    assert True\n"),
+        ("total.ts", "total.test.ts", "describe(\"total\", () => {});\n"),
+        ("total.go", "total_test.go", "package total\n\nimport \"testing\"\n\nfunc TestTotal(t *testing.T) {}\n"),
+    ];
+    for (source, test, text) in cases {
+        let findings = run_project("code", &[(source, text), (test, text)]);
+        let paths: Vec<&str> = findings
+            .iter()
+            .filter(|finding| finding["rule"] == "C5.8")
+            .filter_map(|finding| finding["path"].as_str())
+            .collect();
+        assert_eq!(paths.len(), 1, "{source}: {paths:?}");
+        assert!(paths[0].ends_with(&format!("/{source}")), "{source}: {paths:?}");
+    }
 }
 
 #[test]

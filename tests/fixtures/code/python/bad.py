@@ -79,3 +79,7 @@ def send_report():
     lines.append("39")
     lines.append("40")
     return lines
+
+
+def test_total() -> None:
+    assert True

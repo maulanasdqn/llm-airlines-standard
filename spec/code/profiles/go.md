@@ -26,6 +26,11 @@ It overrides the core STE-C rules only where this page says so.
 - Do not write doc comments (C6.2). This rule overrides the Go convention of a doc comment on each exported name. The `revive` rule `exported` is off in the linter config.
 - Directives stay: `//go:build`, `//go:generate`, `//go:embed`, and `//nolint:rule`.
 
+## Tests
+
+- Put tests in `_test.go` files, as `go test` needs (C5.8).
+- The checker reports a `Test*`, `Benchmark*`, or `Fuzz*` function with a `*testing.T`, `*testing.B`, or `*testing.F` parameter in any other file.
+
 ## Errors and failure modes
 
 - Return an `error` as the last value (C6.5). Name an error type `XxxError` and a sentinel error `ErrXxx`.

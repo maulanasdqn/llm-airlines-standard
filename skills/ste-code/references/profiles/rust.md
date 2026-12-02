@@ -26,6 +26,13 @@ It overrides the core STE-C rules only where this page says so.
 - Do not write `///`, `//!`, or `/** */` doc comments (C6.2). The `missing_docs` lint stays off.
 - Attributes are code, not comments: `#[allow(clippy::too_many_lines)]` is allowed. Add a reason with `#[expect(lint, reason = "...")]`.
 
+## Tests
+
+- Put tests in a separate file (C5.8). This rule overrides the Rust convention of a `#[cfg(test)] mod tests { ... }` block at the end of a source file.
+- Put integration tests in `tests/` and benchmarks in `benches/`.
+- A unit test that needs private items goes in `src/parse/tests.rs`. Declare it in `src/parse.rs` with `#[cfg(test)] mod tests;`, with no block.
+- The checker treats these files as test files: `tests/`, `benches/`, `tests.rs`, `*_test.rs`, and `*_tests.rs`.
+
 ## Errors and failure modes
 
 - Return `Result<T, E>` with a named error type for each failure that a caller can handle (C6.5).

@@ -21,6 +21,7 @@
 
 - Write one task per function, in {{ limits.code.function_lines }} lines or fewer (C5.1).
 - Write one topic per file, in {{ limits.code.file_lines }} lines of code or fewer. Blank lines do not count (C5.7).
+- Put tests in a separate test file. Do not put a test in the source file that it tests (C5.8).
 - Put guard clauses first (C5.2).
 - Keep the nesting depth to {{ limits.code.nesting_depth }} or less and the complexity to {{ limits.code.complexity }} or less (C5.4).
 - Use {{ limits.code.positional_params }} positional parameters or fewer. For more, use an options object (C5.5).

@@ -28,6 +28,11 @@ It overrides the core STE-C rules only where this page says so.
 - Directives stay: `#!/usr/bin/env python3`, `# noqa: E501`, `# type: ignore[arg-type]`, `# pragma: no cover`, and `# fmt: off`.
 - Use type hints on every public function (C4.3). The hints are the documentation.
 
+## Tests
+
+- Put tests in a separate test file (C5.8). Do not put a `test_*` function in a module of the application.
+- The checker treats these files as test files: `tests/`, `test/`, `test_*.py`, `*_test.py`, and `conftest.py`.
+
 ## Errors and failure modes
 
 - Raise an exception class with a name that ends in `Error`.

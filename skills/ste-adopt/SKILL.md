@@ -83,7 +83,7 @@ An existing codebase can have thousands of findings.
 Do not fix all of them in the setup change.
 
 - Report the counts for each rule to the user.
-- Suggest an order: first the comments (C6.1, C6.2), then the long files (C5.7), and then the names.
+- Suggest an order: first the comments (C6.1, C6.2), then the long files and the tests in source files (C5.7, C5.8), and then the names.
 - If the user agrees, add the rules that the team fixes later to `"disable"` in `.ste.json`. Remove each one when the team fixes its findings.
 
 ## Result

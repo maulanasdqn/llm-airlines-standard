@@ -298,7 +298,9 @@
       "exempt_prefixes": [],
       "handler_prefix_extensions": [".tsx", ".jsx"],
       "allowed_abbreviations": ["props", "ref", "refs", "req"],
-      "noun_kinds": ["component", "accessor"]
+      "noun_kinds": ["component", "accessor"],
+      "test_files": ["*/__tests__/*", "*/tests/*", "*/test/*", "*.test.*", "*.spec.*"],
+      "test_markers": ["^[ \\t]*(?:describe|it|test)(?:\\.\\w+)*\\s*\\(", "\\bimport\\.meta\\.vitest\\b"]
     },
     "python": {
       "title": "Python",
@@ -308,7 +310,9 @@
       "exempt_prefixes": ["test"],
       "handler_prefix_extensions": [],
       "allowed_abbreviations": ["cls", "kwargs", "argv"],
-      "noun_kinds": ["property", "dunder"]
+      "noun_kinds": ["property", "dunder"],
+      "test_files": ["*/tests/*", "*/test/*", "*/test_*.py", "*_test.py", "*/conftest.py"],
+      "test_markers": ["^[ \\t]*(?:async\\s+)?def\\s+test_\\w*\\s*\\("]
     },
     "go": {
       "title": "Go",
@@ -318,7 +322,9 @@
       "exempt_prefixes": ["Test", "Benchmark", "Example", "Fuzz"],
       "handler_prefix_extensions": [],
       "allowed_abbreviations": ["buf", "addr", "req", "len"],
-      "noun_kinds": ["getter"]
+      "noun_kinds": ["getter"],
+      "test_files": ["*_test.go"],
+      "test_markers": ["^func\\s+(?:Test|Benchmark|Fuzz)\\w*\\s*\\(\\s*\\w+\\s+\\*testing\\.[TBF]\\s*\\)"]
     },
     "rust": {
       "title": "Rust",
@@ -328,7 +334,9 @@
       "exempt_prefixes": ["test"],
       "handler_prefix_extensions": [],
       "allowed_abbreviations": ["buf", "fmt", "len", "fn", "impl", "addr"],
-      "noun_kinds": ["getter"]
+      "noun_kinds": ["getter"],
+      "test_files": ["*/tests/*", "*/benches/*", "*/tests.rs", "*_test.rs", "*_tests.rs"],
+      "test_markers": ["^[ \\t]*#\\[(?:\\w+::)*test\\b", "^[ \\t]*#\\[cfg\\(test\\)\\]\\s*(?:pub(?:\\([^)]*\\))?\\s+)?mod\\s+\\w+\\s*\\{"]
     }
   }
 }

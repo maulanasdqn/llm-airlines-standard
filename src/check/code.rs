@@ -6,6 +6,7 @@ use super::code_rules::{
 };
 use super::files::{self, to_display_path, FileQuery};
 use super::finding::{filter_findings, Finding};
+use super::inline_tests;
 use super::lexer::{list_tokens, Language};
 use super::name_rules::{find_name_findings, is_exempt, CodeContext};
 use super::names::{self, Name, NameKind};
@@ -65,6 +66,7 @@ fn validate_file(path: &Path, standard: &Standard, vocabulary: &Vocabulary) -> R
     let names = names::find(&view.code_text, view.language);
     let mut findings = find_comment_findings(&view, &context);
     findings.extend(find_file_length(&view, &context));
+    findings.extend(inline_tests::find(&view, path, &context));
     findings.extend(find_function_lengths(&view, &names, &context));
     findings.extend(find_error_messages(&view, &context));
     findings

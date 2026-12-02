@@ -33,15 +33,19 @@ pub fn to_display_path(path: &Path) -> String {
     relative.unwrap_or_else(|| path.to_path_buf()).to_string_lossy().replace('\\', "/")
 }
 
-fn build_glob(pattern: &str) -> Option<Regex> {
+pub fn build_glob(pattern: &str) -> Option<Regex> {
     let escaped = regex::escape(pattern).replace(r"\*", ".*").replace(r"\?", ".");
     Regex::new(&format!("^{escaped}$")).ok()
 }
 
-fn is_excluded(path: &Path, query: &FileQuery) -> bool {
+pub fn to_root_path(path: &Path, root: &Path) -> String {
     let absolute = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
-    let relative = absolute.strip_prefix(query.root).map_or_else(|_| path.to_path_buf(), Path::to_path_buf);
-    let text = relative.to_string_lossy().replace('\\', "/");
+    let relative = absolute.strip_prefix(root).map_or_else(|_| path.to_path_buf(), Path::to_path_buf);
+    relative.to_string_lossy().replace('\\', "/")
+}
+
+fn is_excluded(path: &Path, query: &FileQuery) -> bool {
+    let text = to_root_path(path, query.root);
     query.excluded.iter().filter_map(|pattern| build_glob(pattern)).any(|glob| glob.is_match(&text))
 }
 

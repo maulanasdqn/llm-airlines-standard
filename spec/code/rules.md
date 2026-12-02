@@ -247,6 +247,14 @@ The profiles are in the `profiles` folder.
 - Do: `invoice/parse.ts`, `invoice/validate.ts`, `invoice/save.ts`
 - Do not: one 900-line `invoice.ts`
 
+### C5.8 Put tests in a test file, not in the source file that they test
+
+- Severity: error
+- Checks: `ste`
+- Why: A test is a different topic from the code that it tests. A test in the source file makes the file longer and mixes the two topics. The language profile names the test files.
+- Do: `invoice/parse.ts` and `invoice/parse.test.ts`, or `src/parse.rs` and `tests/parse.rs`
+- Do not: a `#[cfg(test)] mod tests` block at the end of `src/parse.rs`, or a `describe()` block in `invoice/parse.ts`
+
 ## C6 Self-explaining code (STE: Descriptive writing)
 
 ### C6.1 Write no comments

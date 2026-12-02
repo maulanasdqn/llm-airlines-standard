@@ -50,6 +50,7 @@ The binary embeds the rules, the dictionary, the skills, the templates, and the 
 - Write all code with the C rules in `spec/code/rules.md` and the Rust profile in `spec/code/profiles/rust.md`.
 - Write no comments in code. Make the names, the constants, and the types explain the code.
 - Keep each source file to 200 lines of code or fewer, and each function to 40 lines or fewer.
+- Put each test in `tests/`, not in a file in `src/`.
 - Add a crate only when the standard library has no equivalent. The binary must have no runtime dependency.
 - Record each new domain word in `LEXICON.md`.
 

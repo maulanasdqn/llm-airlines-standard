@@ -1,6 +1,9 @@
 package bad
 
-import "errors"
+import (
+	"errors"
+	"testing"
+)
 
 // HandleUserData returns the user data.
 func HandleUserData(id string, name string, role string, team string) (int, error) {
@@ -79,4 +82,8 @@ func SendReport() int {
 	total++
 	total++
 	return total
+}
+
+func TestTotal(t *testing.T) {
+	t.Log("total")
 }

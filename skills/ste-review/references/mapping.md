@@ -10,7 +10,7 @@ Section N of the writing rules maps to section N of the code rules.
 | 2 | Noun clusters | Compound names (STE: Noun clusters) | 3 | 3 |
 | 3 | Verbs | Functions (STE: Verbs) | 4 | 4 |
 | 4 | Sentences | Statements and expressions (STE: Sentences) | 5 | 5 |
-| 5 | Procedures | Functions, files, and control flow (STE: Procedures) | 6 | 7 |
+| 5 | Procedures | Functions, files, and control flow (STE: Procedures) | 6 | 8 |
 | 6 | Descriptive writing | Self-explaining code (STE: Descriptive writing) | 4 | 6 |
 | 7 | Safety instructions | Risk, errors, and logs (STE: Safety instructions) | 4 | 4 |
 | 8 | Punctuation and word counts | Formatting and counts (STE: Punctuation and word counts) | 3 | 4 |
@@ -91,6 +91,7 @@ The value "review" means that a person or an agent checks the rule.
 | C5.5 | Use 3 positional parameters or fewer | warning | `eslint:max-params`, `ruff:PLR0917`, `revive:argument-limit`, `clippy:too_many_arguments` |
 | C5.6 | Make a script stop at the first error | error | `review` |
 | C5.7 | Write one topic per source file, in 200 lines or fewer | error | `ste`, `eslint:max-lines`, `revive:file-length-limit` |
+| C5.8 | Put tests in a test file, not in the source file that they test | error | `ste` |
 | C6.1 | Write no comments | error | `ste`, `eslint:no-inline-comments`, `eslint:no-warning-comments`, `ruff:ERA001` |
 | C6.2 | Write no doc comments and no docstrings | error | `ste` |
 | C6.3 | Keep only machine directives | error | `ste` |

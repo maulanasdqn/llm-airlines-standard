@@ -29,6 +29,12 @@ It overrides the core STE-C rules only where this table says so.
 - Directives stay: `// eslint-disable-next-line rule -- reason`, `// @ts-expect-error reason`, `/// <reference types="..." />`, and `/* @jsxImportSource ... */`.
 - Prefer a type to a runtime comment: `type Milliseconds = number`.
 
+## Tests
+
+- Put tests in a separate test file (C5.8). Do not use in-source tests (`import.meta.vitest`).
+- The checker treats these files as test files: `__tests__/`, `tests/`, `test/`, `*.test.*`, and `*.spec.*`.
+- The checker reports a `describe()`, `it()`, or `test()` call at the start of a line in any other file.
+
 ## Errors and failure modes
 
 - Throw an `Error` subclass with a name that ends in `Error`: `InvoiceParseError`.
